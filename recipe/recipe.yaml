@@ -1,5 +1,5 @@
 context:
-  version: "0.3.0"
+  version: "0.5.0"
 
 package:
   name: scientificfitting
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/s/scientificfitting/scientificfitting-${{ version }}.tar.gz
-  sha256: dab8ba3d4e3b5a2a9380b8f083fda73e0a760c28cc401f377a69ae213a37b458
+  sha256: 2a305b9095a211bf262fc729a72ad51bd9ddc8be8d8495deca79023db6f26338
 
 build:
   noarch: python
@@ -22,11 +22,9 @@ requirements:
   run:
     - python >=${{ python_min }}
     - numpy >=1.24
-    # Match upstream's cap for the JuliaCall 0.9.35 symlink-loader regression.
-    - pyjuliacall >=0.9.34,<0.9.35
+    - pyjuliacall >=0.9.37
   run_constraints:
     - matplotlib-base >=3.7
-    - scipy >=1.10
 
 tests:
   - python:
@@ -37,8 +35,8 @@ tests:
         - ${{ python_min }}.*
         - "*"
   - script:
-      - python -c "import scientificfitting as sf, sys; assert callable(sf.fit_likelihood_model); assert 'juliacall' not in sys.modules; assert 'matplotlib' not in sys.modules"
-      - python -c "from importlib.resources import files; p = files('scientificfitting'); assert p.joinpath('_bridge.jl').is_file(); assert p.joinpath('juliapkg.json').is_file()"
+      - python -c "import scientificfitting as sf, sys; assert callable(sf.fit); assert 'juliacall' not in sys.modules; assert 'matplotlib' not in sys.modules"
+      - python -c "from importlib.resources import files; p = files('scientificfitting'); assert p.joinpath('juliapkg.json').is_file()"
     requirements:
       run:
        - python ${{ python_min }}.*
